@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SecureShare — Dashboard</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <img src="/assets/images/logo.png" alt="logo" class="logo-sm" />
+      <strong>SecureShare</strong>
+    </div>
+    <div id="userInfo">—</div>
+    <div>
+      <button id="logoutBtn" class="btn">Logout</button>
+    </div>
+  </header>
+
+  <main class="container grid-2">
+    <section class="card">
+      <h2>Upload Document</h2>
+      <label>Category
+        <select id="docCategory">
+          <option>Identity</option>
+          <option>Education</option>
+          <option>Finance</option>
+          <option>Health</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <label>Document Title
+        <input id="docTitle" placeholder="e.g., PAN Card" />
+      </label>
+
+      <label>Select file (PDF / image)
+        <input id="docFile" type="file" accept=".pdf,image/*" />
+      </label>
+
+      <label>Share with family Aadhaar numbers (comma separated)
+        <input id="shareAadhaars" placeholder="123412341234,234523452345" />
+      </label>
+
+      <label>
+        <input id="encryptBeforeUpload" type="checkbox" /> Encrypt file client-side before upload (recommended)
+      </label>
+
+      <div class="row">
+        <button id="uploadBtn" class="btn btn-primary">Upload & Share</button>
+        <button id="refreshBtn" class="btn">Refresh List</button>
+      </div>
+
+      <p id="uploadMsg" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>Your Documents</h2>
+      <div id="docsList" class="list"></div>
+
+      <h3>Shared With You</h3>
+      <div id="sharedList" class="list"></div>
+    </section>
+  </main>
+
+  <footer class="footer muted">© SecureShare — Demo</footer>
+
+  <script type="module" src="/src/dashboard.mjs"></script>
+</body>
+</html>

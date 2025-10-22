@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /documents/{docId} {
+      // Owner (ownerUid) can read & write
+      allow read: if request.auth != null && (resource.data.ownerUid == request.auth.uid || request.auth.token.aadhaar in resource.data.sharedWith);
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /logs/{logId} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null; // tighten for production
+    }
+
+    match /{other=**} {
+      allow read, write: if false;
+    }
+  }
+}

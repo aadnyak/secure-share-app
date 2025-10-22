@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SecureShare — Login / Register</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <main class="center">
+    <img src="/assets/images/logo.png" alt="logo" class="logo" />
+    <h1>SecureShare — Govt Documents</h1>
+
+    <section class="card" id="authCard">
+      <h2>Register / Login</h2>
+
+      <label>Full name
+        <input id="name" type="text" placeholder="Your full name" />
+      </label>
+
+      <label>Email (optional)
+        <input id="email" type="email" placeholder="you@example.com" />
+      </label>
+
+      <label>Phone (for OTP)
+        <input id="phone" type="tel" placeholder="+911234567890" />
+      </label>
+
+      <label>Aadhaar (optional for linking family)
+        <input id="aadhaar" type="text" maxlength="12" placeholder="123412341234"/>
+      </label>
+
+      <div class="row">
+        <button id="sendOtpBtn" class="btn">Send OTP</button>
+        <button id="simulateOtpBtn" class="btn">Simulate OTP (dev)</button>
+      </div>
+
+      <label>Enter OTP
+        <input id="otp" type="text" placeholder="6-digit OTP"/>
+      </label>
+
+      <div class="row">
+        <button id="verifyOtpBtn" class="btn btn-primary">Verify & Continue</button>
+      </div>
+
+      <p id="authMsg" class="muted"></p>
+
+      <small class="muted">Tip: Use the dev OTP simulation if SMS quota is unavailable.</small>
+    </section>
+
+    <p class="muted">Already verified? <a href="/dashboard.html">Go to Dashboard</a></p>
+  </main>
+
+  <!-- Firebase SDKs loaded in app.mjs -->
+  <script type="module" src="/src/app.mjs"></script>
+</body>
+</html>

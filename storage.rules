@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /docs/{allPaths=**} {
+      allow read: if request.auth != null; // tighten: allow only owners & shared users by checking Firestore
+      allow write: if request.auth != null;
+    }
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}
